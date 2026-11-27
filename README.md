@@ -14,4 +14,4 @@ The skill uses the read tools available to your Tracks connection. You can revie
 
 ## See example outputs
 
-[Download the synthetic design board](https://github.com/murumoto-rgb/tracks-visuals/raw/refs/heads/main/design-board.html) and open it in your browser. It includes a workload chart, a grade-item plan, an interactive grade projection, and a shareable advisor brief. It runs locally and uses fictional data.
+[Download the synthetic design board](https://github.com/murumoto-rgb/tracks-visuals/raw/refs/heads/main/design-board.html) and open it in your browser. Choose from the term overview, workload timeline, linked plan and adjustment draft, filterable gradebook, grade what-if, and advisor brief. It runs locally and uses fictional data.

@@ -2,16 +2,27 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tracks Visuals · Sample week</title>
+<title>Tracks Visuals · View library</title>
 <style>
 :root{color-scheme:light;--ink:#1c2a26;--muted:#485e54;--line:#dce5de;--leaf:#207451;--paper:#f2f5ef;--white:#fffefa;--mint:#d9efce}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:38px 24px 56px}
 header{background:#19392e;color:#fffefa;padding:40px;border-radius:24px;display:flex;justify-content:space-between;gap:24px;align-items:end}header p{margin:0;color:#c4dfc6}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:0}h1{font-size:clamp(42px,7vw,77px);letter-spacing:-.045em;margin:6px 0 13px}h2{font-size:32px;letter-spacing:-.025em}.tag{border:1px solid #83af92;border-radius:30px;padding:7px 12px;font-size:13px;white-space:nowrap}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}.card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:25px;min-width:0}.label{font-weight:700;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--leaf);margin:0 0 7px}.muted{color:var(--muted);font-size:14px}.bars{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}.bars li{display:grid;grid-template-columns:45px 1fr 59px;gap:9px;align-items:center;font-size:14px}.rail{height:9px;border-radius:99px;background:#e5eee4}.fill{height:9px;border-radius:99px;background:var(--leaf);width:var(--w)}.busy .fill{background:#9e532f}.busy{font-weight:700}.bars b{text-align:right}.plan{list-style:none;padding:0;margin:16px 0}.plan li{display:grid;grid-template-columns:25px 1fr auto;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}.plan time{font-size:13px;color:var(--muted)}.plan .next{color:#185334;font-weight:700}.plan .done{color:var(--muted)}.callout{background:var(--mint);border-radius:12px;padding:10px 13px;margin:12px 0 0;font-size:14px}.score{font-size:52px;color:#16623f;line-height:1;letter-spacing:-.065em;display:block;margin:16px 0 8px}input[type=range]{width:100%;accent-color:var(--leaf);margin:12px 0}button{font:inherit;padding:7px 13px;border:1px solid var(--line);background:#f3f8f0;color:var(--ink);border-radius:9px;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #9e532f;outline-offset:3px}.brief{margin:15px 0;padding-left:20px}.brief li{margin:7px 0}.brief-status{font-size:13px;margin-left:8px}.footer{color:var(--muted);font-size:13px;margin-left:5px}@media(max-width:700px){.grid{grid-template-columns:1fr}header{align-items:start;flex-direction:column;padding:26px}main{padding:18px 12px}.card{padding:20px}}@media print{body{background:white}main{padding:0}.card{break-inside:avoid}header{color:var(--ink);background:white;padding:20px}header p{color:var(--muted)}button{display:none}}
+
+[hidden]{display:none!important}.switcher{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.switcher button[aria-pressed=true]{background:#19392e;color:white;border-color:#19392e}.view-summary{margin:0 0 5px;color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}caption{text-align:left;color:var(--muted);padding:10px 0}th,td{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.choice{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.choice input{accent-color:var(--leaf)}.wide{grid-column:1/-1}.delta{font-weight:700;color:#185334}
 </style>
 <main>
-<header><div><p>Tracks Visuals</p><h1>A week in view</h1><p>Organic Chemistry I · December 7–13, 2026</p></div><span class="tag">Synthetic sample</span></header>
+<header><div><p>Tracks Visuals</p><h1>Tracks in view</h1><p>Organic Chemistry I · December 7–13, 2026</p></div><span class="tag">Synthetic sample</span></header>
+<nav class="switcher" aria-label="Choose a sample view">
+<button type="button" data-show="overview" aria-pressed="true">Big picture</button>
+<button type="button" data-show="plans" aria-pressed="false">Plans</button>
+<button type="button" data-show="class" aria-pressed="false">Class drill-down</button>
+<button type="button" data-show="grades" aria-pressed="false">Grade what-if</button>
+<button type="button" data-show="ahead" aria-pressed="false">Plan ahead</button>
+<button type="button" data-show="brief" aria-pressed="false">Advisor brief</button>
+</nav>
+<p class="view-summary" id="view-summary" aria-live="polite">Term overview and weekly workload</p>
 <div class="grid">
-<section class="card" aria-labelledby="week-title">
+<section class="card" aria-labelledby="week-title" data-view="overview ahead">
 <p class="label">Weekly workload</p><h2 id="week-title">Thursday is busiest</h2>
 <p class="muted">7 estimates · 6 h 10 min total · 1 item without an estimate</p>
 <ul class="bars" aria-label="Estimated work by day">
@@ -25,7 +36,7 @@ header{background:#19392e;color:#fffefa;padding:40px;border-radius:24px;display:
 </ul>
 <p class="callout">Friday’s lab notebook upload has no estimate yet.</p>
 </section>
-<section class="card" aria-labelledby="plan-title">
+<section class="card" aria-labelledby="plan-title" data-view="plans" hidden>
 <p class="label">Grade item and linked plan</p><h2 id="plan-title">Lab practical</h2>
 <p class="muted">Assignment → Practical prep · Active · 1 of 4 steps done</p>
 <ol class="plan">
@@ -36,14 +47,14 @@ header{background:#19392e;color:#fffefa;padding:40px;border-radius:24px;display:
 </ol>
 <p class="callout">Practical due <strong>Friday, Dec 11</strong>.</p>
 </section>
-<section class="card" aria-labelledby="grade-title">
+<section class="card" aria-labelledby="grade-title" data-view="grades" hidden>
 <p class="label">Grade scenario</p><h2 id="grade-title">Try a final exam score</h2>
 <p class="muted">Recorded average 86% on 75% of the course. Final exam weight 25%.</p>
 <output class="score" id="projected" for="final-score" aria-live="polite">87.0%</output><span class="muted">Projected course grade · hypothetical</span>
 <p><label for="final-score">Final exam score <strong id="score-value">90%</strong></label><input id="final-score" type="range" min="50" max="100" step="1" value="90"></p>
 <p class="muted">Model assumes the final is the only remaining grade.</p>
 </section>
-<section class="card" aria-labelledby="brief-title">
+<section class="card" aria-labelledby="brief-title" data-view="brief" hidden>
 <p class="label">Progress brief</p><h2 id="brief-title">Advisor update</h2>
 <p class="muted">December 7–13 · Shareable draft</p>
 <ul class="brief" id="brief">
@@ -54,10 +65,59 @@ header{background:#19392e;color:#fffefa;padding:40px;border-radius:24px;display:
 </ul>
 <button type="button" id="copy">Copy brief</button><span class="brief-status" id="copy-status" role="status"></span>
 </section>
+<section class="card" data-view="overview" aria-labelledby="term-title">
+<p class="label">Term overview</p><h2 id="term-title">Where to focus</h2>
+<table><caption>December 7–20 · Sample classes</caption><thead><tr><th scope="col">Class</th><th scope="col">Next deadline</th><th scope="col">Plan coverage</th></tr></thead>
+<tbody><tr><th scope="row">Organic Chemistry I</th><td>Lab practical · Dec 11</td><td>2 of 3 upcoming items</td></tr><tr><th scope="row">Statistics</th><td>Problem set · Dec 14</td><td>1 of 2 upcoming items</td></tr><tr><th scope="row">Writing Seminar</th><td>Peer review · Dec 17</td><td>1 of 1 upcoming item</td></tr></tbody></table>
+<p class="callout">This week, start with the practical. Next week, check whether Statistics needs another prep plan.</p>
+</section>
+<section class="card" data-view="plans" aria-labelledby="adjust-title" hidden>
+<p class="label">Plan breakdown and adjustment</p><h2 id="adjust-title">Make Thursday lighter</h2>
+<p class="muted">Sample revision · Unsaved proposal. The rubric review and practical deadline stay put.</p>
+<fieldset class="choice"><legend>Move timed drills to</legend><label><input type="radio" name="adjust" value="Dec 9" checked> Wednesday</label><label><input type="radio" name="adjust" value="Dec 11"> Friday</label></fieldset>
+<table><caption>Original plan and draft</caption><thead><tr><th scope="col">Step</th><th scope="col">Current</th><th scope="col">Draft</th></tr></thead><tbody>
+<tr><th scope="row">Timed drills</th><td>Dec 10</td><td class="delta"><output id="adjust-date" aria-live="polite">Dec 9</output></td></tr>
+<tr><th scope="row">Pack equipment</th><td>Dec 11</td><td>Dec 11 · Keep</td></tr>
+<tr><th scope="row">Read rubric</th><td colspan="2">Completed · Keep</td></tr></tbody></table>
+<p class="callout" id="adjust-note">Wednesday brings practice forward by one day.</p>
+</section>
+<section class="card wide" data-view="class" aria-labelledby="class-title" hidden>
+<p class="label">Class drill-down</p><h2 id="class-title">Organic Chemistry gradebook</h2>
+<p><label for="grade-filter">Show</label> <select id="grade-filter"><option value="all">All items</option><option value="upcoming">Upcoming work</option><option value="scored">Scored work</option><option value="linked">Linked plans</option></select></p>
+<table><caption>Fall 2026 · Recorded scores and plan coverage</caption><thead><tr><th scope="col">Grade item</th><th scope="col">Category</th><th scope="col">Due</th><th scope="col">Score</th><th scope="col">Linked plan</th></tr></thead><tbody>
+<tr data-grade="upcoming linked"><th scope="row">Lab practical</th><td>Lab</td><td>Dec 11</td><td>Pending</td><td>Practical prep · 1 of 4 done</td></tr>
+<tr data-grade="upcoming"><th scope="row">Lab notebook</th><td>Lab</td><td>Dec 11</td><td>Pending</td><td>No plan</td></tr>
+<tr data-grade="upcoming linked"><th scope="row">Final exam</th><td>Exam</td><td>Dec 18</td><td>Pending</td><td>Final review · 0 of 3 done</td></tr>
+<tr data-grade="scored"><th scope="row">Exam 2</th><td>Exam</td><td>Nov 20</td><td>88 / 100</td><td>No plan</td></tr>
+</tbody></table>
+</section>
+<section class="card" data-view="ahead" aria-labelledby="ahead-title" hidden>
+<p class="label">Plan ahead</p><h2 id="ahead-title">Next two weeks</h2>
+<table><caption>Fixed deadlines and draft focus blocks</caption><thead><tr><th scope="col">Date</th><th scope="col">Item</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><th scope="row">Dec 9</th><td>Titration practice · 30 min</td><td>Draft focus</td></tr><tr><th scope="row">Dec 11</th><td>Lab practical</td><td>Deadline</td></tr><tr><th scope="row">Dec 14</th><td>Statistics problem set</td><td>Deadline</td></tr><tr><th scope="row">Dec 16</th><td>Final review · 45 min</td><td>Draft focus</td></tr><tr><th scope="row">Dec 18</th><td>Organic Chemistry final</td><td>Deadline</td></tr>
+</tbody></table>
+<p class="callout">Calendar availability is unspecified in this sample. Confirm the draft blocks before committing to them.</p>
+</section>
 </div>
 <p class="footer">All records and dates are fictional. The examples illustrate skill outputs and the grade control uses only sample values on this page.</p>
 </main>
 <script>
+const viewLabels={overview:"Term overview and weekly workload",plans:"Linked plan and adjustment draft",class:"Filterable class gradebook",grades:"Interactive final-exam scenario",ahead:"Weekly workload and a forward timeline",brief:"Shareable progress draft"};
+for(const button of document.querySelectorAll("[data-show]")) button.addEventListener("click",()=>{
+ const view=button.dataset.show;
+ for(const control of document.querySelectorAll("[data-show]"))control.setAttribute("aria-pressed",String(control===button));
+ for(const card of document.querySelectorAll("[data-view]"))card.hidden=!card.dataset.view.split(" ").includes(view);
+ document.getElementById("view-summary").textContent=viewLabels[view];
+});
+document.getElementById("grade-filter").addEventListener("change",event=>{
+ const filter=event.target.value;
+ for(const row of document.querySelectorAll("[data-grade]"))row.hidden=filter!=="all"&&!row.dataset.grade.split(" ").includes(filter);
+});
+for(const radio of document.querySelectorAll('input[name="adjust"]'))radio.addEventListener("change",()=>{
+ document.getElementById("adjust-date").textContent=radio.value;
+ document.getElementById("adjust-note").textContent=radio.value==="Dec 9"?"Wednesday brings practice forward by one day.":"Friday is the practical deadline. Confirm enough time for drills.";
+});
+
 const slider=document.getElementById("final-score"),scoreValue=document.getElementById("score-value"),projected=document.getElementById("projected");
 slider.addEventListener("input",()=>{const score=Number(slider.value);scoreValue.textContent=score+"%";projected.textContent=(86*.75+score*.25).toFixed(1)+"%";});
 document.getElementById("copy").addEventListener("click",async()=>{const status=document.getElementById("copy-status");try{await navigator.clipboard.writeText([...document.querySelectorAll("#brief li")].map(li=>"• "+li.textContent).join("\n"));status.textContent="Copied";}catch{status.textContent="Select and copy the text above.";}});
