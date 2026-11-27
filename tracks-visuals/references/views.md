@@ -14,7 +14,7 @@ Use for “What if I get 90?” or “What do I need to reach a B?” Pair recor
 
 ## Class drill-down
 
-Use for “show me my gradebook” or “what’s left in this class?” Start with class identity and term. Group recorded grade items by category, show due dates, status, scores and their units where available, and separate ungraded work from scored work. Provide filters for upcoming, missing date, scored, and linked plan. Use the grade-item plan overview for plan coverage, not as a source of scores. Open a linked plan only through an explicit relationship.
+Use for “show me my gradebook” or “what’s left in this class?” Start with class identity and term. Use the scoped gradebook reader when available. Keep its native group order and retain each raw score and maximum. A score of zero is graded; an absent score is ungraded unless the row is a pass/fail gate or a requirements result. Label dropped choices and estimates. Pass the same revision when paging and show publishedRows versus totalRows if the preview is incomplete. Provide filters for upcoming, missing date, scored, and linked plan. Use the grade-item plan overview for plan coverage, not as a source of scores. Open a linked plan only through an explicit relationship.
 
 ## Plan overview
 
