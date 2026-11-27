@@ -11,3 +11,7 @@ Turn authorized data from the Tracks connector into weekly workload views, proje
 Try asking “Show me next week in Tracks and make a visual of the busiest days.”
 
 The skill uses the read tools available to your Tracks connection. You can review its instructions in [SKILL.md](tracks-visuals/SKILL.md). See [Claude's custom skill instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+## See example outputs
+
+[Download the synthetic design board](https://github.com/murumoto-rgb/tracks-visuals/raw/refs/heads/main/design-board.html) and open it in your browser. It includes a workload chart, a grade-item plan, an interactive grade projection, and a shareable advisor brief. It runs locally and uses fictional data.

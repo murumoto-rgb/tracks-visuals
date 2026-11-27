@@ -12,7 +12,7 @@ Match the output to the user's question.
 | Question | Output |
 | --- | --- |
 | What is due, and where am I overloaded? | A chronological week view with daily counts and estimated minutes only where recorded. Separate deadlines, fixed events, and planned focus. Give an accessible list of the same dates. |
-| Is there a plan for this grade item? | A compact grade item → linked plan → ordered steps view. Resolve the class and grade item first, then use the explicit relationship. Show active/completed state, pinned dates, and the next incomplete step when available. |
+| Is there a plan for this grade item? | A compact grade item → linked plan → ordered steps view. Resolve the class and grade item first, then use the explicit relationship. Show the status and deadline, then the steps in the order returned. The grade-item plan tool can return a preview of up to 12 steps. Label a truncated preview, keep full plan counts separate from displayed counts, and name the first incomplete step when it appears. Show pinned dates only when the source explicitly supplies that field. |
 | What happens to my grade or GPA if something changes? | A labeled scenario comparison with recorded and hypothetical values clearly identified, using the app's calculation tool when available. Include weights, assumptions, and any missing graded work that affects interpretation. |
 | How is my work progressing? | A concise progress brief with completed work, upcoming work, blocked items, and a small visual or table. Keep private Coach text and attachments omitted unless explicitly requested and authorized. |
 
