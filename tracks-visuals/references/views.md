@@ -12,7 +12,7 @@ Use for “break this down” or “help me start.” Read the project's deadlin
 
 ## Plan adjustment
 
-Use for “I slipped a few days” or “move the work around.” Open the formatted plan view with current and proposed steps side by side with additions, moves, and removals. Preserve completed work, pinned dates and explicit dependencies. Identify collisions or missing slack before applying. When the replan tool supports previewOnly, use it to validate the proposed change against the saved revision before presenting the comparison. Use one revision-bound approval for the selected change set. A chart click or date slider only changes the draft.
+Use for “I slipped a few days” or “move the work around.” Open the formatted plan view with current and proposed steps side by side with additions, moves, and removals. Preserve completed work, pinned dates and explicit dependencies. Identify collisions or missing slack before applying. Use preview_tracks_dev_project_replan when available to validate the proposed change against the saved revision before presenting the comparison. Use one revision-bound approval for the selected change set. A chart click or date slider only changes the draft.
 
 ## Grade what-if
 
