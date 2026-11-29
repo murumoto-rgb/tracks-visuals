@@ -1,12 +1,18 @@
 # Tracks view recipes
 
+## Existing plan
+
+Use for “show me my plan,” “open the plan for my lab practical,” or “what steps are left?” Resolve a grade-item plan by its explicit class and source relationship. When the connector returns the linked project ID, open that exact project to get its latest revision and steps. Use the bounded grade-item preview only if the project cannot be opened, and label partial coverage.
+
+Show the plan title and linked class or assignment, the deadline if present, and progress where counts are known. Highlight the first incomplete step and display steps in their returned order. Each step shows its completion state and its date if scheduled. Render a compact checklist for an undated plan. Use a timeline only when there are enough dated steps to make it useful. Keep the saved plan read-only in the view.
+
 ## Plan breakdown
 
-Use for “break this down” or “help me start.” Read the project's deadline, linked assignment, existing ordered steps, and any recorded constraints. Propose a short ordered sequence with a concrete next action and optional user-adjustable estimates. Label estimates Claude proposes. Present the draft beside existing steps if there are any. Use a supported preview tool when available.
+Use for “break this down” or “help me start.” Read the project's deadline, linked assignment, existing ordered steps, and any recorded constraints. Propose a short ordered sequence with a concrete next action and optional user-adjustable estimates. Label estimates Claude proposes. Present the draft in the formatted plan view, beside existing steps if there are any. Use a supported preview tool when available.
 
 ## Plan adjustment
 
-Use for “I slipped a few days” or “move the work around.” Show current and proposed steps side by side with additions, moves, and removals. Preserve completed work, pinned dates and explicit dependencies. Identify collisions or missing slack before applying. Use one revision-bound approval for the selected change set. A chart click or date slider only changes the draft.
+Use for “I slipped a few days” or “move the work around.” Open the formatted plan view with current and proposed steps side by side with additions, moves, and removals. Preserve completed work, pinned dates and explicit dependencies. Identify collisions or missing slack before applying. Use preview_tracks_dev_project_replan when available to validate the proposed change against the saved revision before presenting the comparison. Use one revision-bound approval for the selected change set. A chart click or date slider only changes the draft.
 
 ## Grade what-if
 
